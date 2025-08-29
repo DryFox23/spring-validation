@@ -1,0 +1,31 @@
+package bernadinusnaisau.spring.validation;
+
+import bernadinusnaisau.spring.validation.data.Foo;
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.Validator;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+
+import java.util.Set;
+
+@SpringBootTest
+public class PalindromeTest {
+
+    @Autowired
+    private Validator validator;
+
+    @Test
+    void testPalindromeValid() {
+        Set<ConstraintViolation<Foo>> constraintViolations = validator.validate(new Foo("kodok"));
+        Assertions.assertTrue(constraintViolations.isEmpty());
+    }
+
+    @Test
+    void testPalindromeNotValid() {
+        Set<ConstraintViolation<Foo>> constraintViolations = validator.validate(new Foo("oce"));
+        Assertions.assertFalse(constraintViolations.isEmpty());
+        Assertions.assertEquals(1, constraintViolations.size());
+    }
+}
